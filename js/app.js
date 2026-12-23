@@ -422,6 +422,10 @@ window.App = window.App || {};
             </select>
           </label>
           <label class="row-between">
+            <span><strong>Âm thanh hiệu ứng</strong> (đúng, sai, bấm nút)</span>
+            <input type="checkbox" id="set-sfx" class="sched-check" ${s.sfxOn !== false ? "checked" : ""}/>
+          </label>
+          <label class="row-between">
             <span><strong>Âm thanh Pomodoro</strong> (tắt mặc định)</span>
             <input type="checkbox" id="set-snd" class="sched-check" ${s.soundOn ? "checked" : ""}/>
           </label>
@@ -445,6 +449,7 @@ window.App = window.App || {};
     main.querySelector("#set-conf").addEventListener("change", e => { s.showConfidence = e.target.checked; App.Store.saveNow(); });
     main.querySelector("#set-rm").addEventListener("change", e => { s.reducedMotion = e.target.checked; App.Store.saveNow(); applyThemeAndPrefs(); });
     main.querySelector("#set-fs").addEventListener("change", e => { s.fontScale = Number(e.target.value) || 1; App.Store.saveNow(); applyThemeAndPrefs(); });
+    main.querySelector("#set-sfx").addEventListener("change", e => { s.sfxOn = e.target.checked; App.Store.saveNow(); });
     main.querySelector("#set-snd").addEventListener("change", e => { s.soundOn = e.target.checked; App.Store.saveNow(); });
     main.querySelector("#set-cf").addEventListener("change", e => { s.confettiOn = e.target.checked; App.Store.saveNow(); });
     main.querySelector("#set-export").addEventListener("click", () => {
