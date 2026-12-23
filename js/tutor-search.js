@@ -192,6 +192,7 @@ window.App = window.App || {};
     const rawWords = norm(query).split(" ").filter(Boolean);
     const qToks = Array.from(new Set(cleanTokens(query)));
     if (qToks.length < 2) return null;
+    if (/\b(khac|so sanh|phan biet)\b/.test(rawWords.join(" "))) return null; // câu so sánh: cần cả khối
 
     const itemScores = doc.items.map((it, j) => {
       const ni = norm(it);
@@ -213,7 +214,7 @@ window.App = window.App || {};
 
     const top = itemScores[0];
     const second = itemScores[1] || { s: 0 };
-    if (top.s >= 9 && top.s >= second.s * 1.65 && top.s - second.s >= 5) return top.j;
+    if (top.s >= 9 && top.s - second.s >= 3) return top.j;
     return null;
   }
 

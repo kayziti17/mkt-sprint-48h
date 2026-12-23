@@ -141,28 +141,37 @@ window.App = window.App || {};
         parts: [{ text: ctxText + "\n\nCÂU HỎI CỦA SINH VIÊN:\n" + question }]
       });
 
-      const res = await fetch(`${BASE}/models/${encodeURIComponent(model)}:generateContent`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": key
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-          contents,
-          generationConfig: { temperature: 0.4 }
-        })
+      /* Máy chủ quá tải (429/5xx) hoặc model không dùng được (404): thử lại rồi đổi sang model flash khác */
+      const body = JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+        contents,
+        generationConfig: { temperature: 0.4 }
       });
+      const backups = getCachedModels().map(x => x.name)
+        .filter(n => n !== model && /flash/i.test(n) && !/image|tts|audio|live|embed/i.test(n));
+      const lite = backups.find(n => /lite/i.test(n));
+      const tries = [model, model, lite, ...backups.filter(n => n !== lite).slice(0, 2)].filter(Boolean);
+      let res = null, used = model;
+      for (let t = 0; t < tries.length; t++) {
+        used = tries[t];
+        if (t) await new Promise(r => setTimeout(r, 1200));
+        res = await fetch(`${BASE}/models/${encodeURIComponent(used)}:generateContent`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body
+        });
+        if (res.ok || !(res.status === 404 || res.status === 429 || res.status >= 500)) break;
+      }
 
       if (!res.ok) {
-        return { ok: false, reason: friendlyHttpError(res.status) };
+        return { ok: false, reason: friendlyHttpError(res.status) + " Đã thử lại nhiều model, bạn đợi 1 phút rồi hỏi lại." };
       }
       const data = await res.json();
       const cand = data && data.candidates && data.candidates[0];
       const parts = cand && cand.content && cand.content.parts;
       const text = Array.isArray(parts) ? parts.map(p => p.text || "").join("").trim() : "";
       if (!text) return { ok: false, reason: "AI không trả về nội dung." };
-      return { ok: true, text, model };
+      return { ok: true, text, model: used };
     } catch (err) {
       const fileHint = window.location.protocol === "file:"
         ? " (Nếu đang mở từ file:// bị chặn CORS, hãy dùng MO_APP_GIONG_NOI.bat)."
