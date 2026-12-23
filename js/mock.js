@@ -173,7 +173,7 @@ window.App = window.App || {};
         if (right) mcqOk++;
         App.Store.recordQuizAttempt(it.q, right, "mid");
       });
-      const r1 = MKT.essays.E1.rubric, r2 = MKT.essays.E2.rubric, r3 = MKT.essays.E3.rubric;
+      const r1 = past ? MKT.essays.E1.rubricHK : MKT.essays.E1.rubric, r2 = MKT.essays.E2.rubric, r3 = MKT.essays.E3.rubric;
 
       container.innerHTML = `<div class="stack view-enter">
         <div class="card"><h1>Tự chấm bài thi thử 60 phút</h1>

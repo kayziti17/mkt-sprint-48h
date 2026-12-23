@@ -4,18 +4,6 @@
   var E = MKT.essays;
 
   /* ───── CÂU 1 ───── */
-  E.E1.approach = [
-    "**Câu 1 = 2đ**: a) bảng 4 nhóm **1,2đ** (mỗi nhóm 0,3) · b) 5 bước **0,8đ** (mỗi bước 0,16). Viết trong 14 phút.",
-    "**a)** Kẻ bảng 4 dòng: *nhóm + khái niệm* · *kể các yếu tố* · *chọn 1* · *ảnh hưởng tới việc mua*. **Đủ cả 4 nhóm**.",
-    "**b)** Kẻ bảng 5 dòng × 2 cột: *Bước + nội dung 1 dòng* | *khách làm gì cụ thể*.",
-    "Đề trên lớp có thể thêm 'chọn 1 yếu tố và giải thích vì sao' → thêm 3 dòng sau bảng."
-  ];
-  E.E1.skeleton1 = [
-    { id: "a", label: "Văn hoá (0,3đ)", hint: "Khái niệm: giá trị, niềm tin, chuẩn mực được truyền lại. Yếu tố: nền VH / nhánh VH / **giao lưu, biến đổi VH** → ảnh hưởng tới việc mua." },
-    { id: "b", label: "Xã hội (0,3đ)", hint: "Khái niệm: tác động từ người xung quanh. Yếu tố: giai tầng / **nhóm** / gia đình / vai trò–địa vị → ảnh hưởng." },
-    { id: "c", label: "Cá nhân (0,3đ)", hint: "Khái niệm: đặc điểm riêng của người mua. Yếu tố: tuổi / nghề / kinh tế / cá tính / **lối sống** → ảnh hưởng." },
-    { id: "d", label: "Tâm lý (0,3đ)", hint: "Khái niệm: diễn biến trong đầu người mua. Yếu tố: động cơ / **nhận thức** / hiểu biết / niềm tin / thái độ → ảnh hưởng." }
-  ];
   var R1 = [
     "Bảng đủ 4 nhóm: Văn hoá, Xã hội, Cá nhân, Tâm lý",
     "Văn hoá: khái niệm + kể yếu tố + chọn 1 + ảnh hưởng (0,3đ)",
@@ -32,7 +20,7 @@
     "Bước 4 có: người khác can + tình huống bất ngờ",
     "Bước 5 có cả hài lòng và không hài lòng"
   ];
-  E.E1.rubric = R1.concat(R1b);
+  E.E1.rubricHK = R1.concat(R1b);
   E.E1.models.unshift(
     { product: "Kem chống nắng cho sinh viên — đúng đề kỳ trước", part: "1.1", md: [
       "| Nhóm + khái niệm | Các yếu tố | Chọn | Ảnh hưởng tới mua kem chống nắng |",
@@ -49,6 +37,30 @@
       "| **3. Đánh giá phương án** | So giá, chỉ số chống nắng, độ bết, an toàn, uy tín |",
       "| **4. Quyết định mua** (bị người khác, tình huống tác động) | Mua trên sàn khi có mã giảm giá |",
       "| **5. Đánh giá sau mua** | Hài lòng → mua lại, giới thiệu; kích ứng → bỏ, chê |" ] }
+  );
+
+  /* Bản viết thi của kỳ này (dàn cũ: bảng 4 nhóm → chọn 1 ý, giải thích vì sao → 5 bước). Đặt đầu danh sách. */
+  E.E1.models.unshift(
+    { product: "Kem chống nắng — BẢN NGẮN (viết ~6 phút)", part: "1.1", md: [
+      "**Hành vi mua** là toàn bộ hành động khi điều tra, mua sắm, sử dụng, đánh giá và chi tiêu cho sản phẩm. Với **kem chống nắng**:",
+      "| Nhóm | Yếu tố | Biểu hiện với kem chống nắng |",
+      "|---|---|---|",
+      "| **Văn hoá** | Nhánh văn hoá; giao lưu văn hoá | Vùng nắng gắt bôi quanh năm; theo trào lưu skincare Hàn, Nhật |",
+      "| **Xã hội** | Nhóm tham khảo; gia đình | Xem review bạn bè, KOL; mẹ nhắc bôi |",
+      "| **Cá nhân** | Nghề nghiệp; hoàn cảnh kinh tế | Đi ngoài nhiều cần loại chống nước; sinh viên ưu tiên giá mềm |",
+      "| **Tâm lý** | Động cơ; niềm tin, thái độ | Muốn ngừa nám, lão hoá; sợ bôi vào nổi mụn |",
+      "**Chọn: Niềm tin và thái độ (nhóm Tâm lý).**",
+      "• **Cơ chế:** hiệu quả chống nắng **không thấy ngay**, khó tự kiểm chứng SPF **nên** khách dựa vào niềm tin → thành thái độ thích hay né → quyết định mua.",
+      "• **Biểu hiện:** người từng nổi mụn tin kem chống nắng gây bít da → chỉ mua loại ghi 'không gây mụn', được bác sĩ da liễu khuyên.",
+      "• **Hàm ý marketing:** phát mẫu thử, công bố kiểm nghiệm, ghi rõ SPF/PA, mời bác sĩ da liễu tư vấn.",
+      "• **Vì sao chọn ý này:** văn hoá, cá nhân chỉ tạo nhu cầu chung; **niềm tin mới quyết định chọn nhãn nào**." ] },
+    { product: "Kem chống nắng — BẢN NGẮN (viết ~6 phút)", part: "1.2", md: [
+      "**Tình huống:** Mai, sinh viên 21 tuổi, mua kem chống nắng.",
+      "1. **Nhận biết nhu cầu:** da sạm, rát khi đi xe máy (bên trong) + quảng cáo mùa hè (bên ngoài). *DN: quảng cáo đúng mùa nắng.*",
+      "2. **Tìm kiếm thông tin:** kinh nghiệm (loại từng dùng) · cá nhân (hỏi bạn) · đại chúng (review TikTok) · thương mại (bao bì, tư vấn viên). *DN: có mặt đủ 4 nguồn.*",
+      "3. **Đánh giá phương án:** so 3 nhãn về SPF/PA, độ bết, vệt trắng, giá 250–400k. *DN: nhấn điểm khách coi trọng.*",
+      "4. **Quyết định mua:** chọn nhãn A; bị cản do bạn chê gây mụn (người khác), hết hàng (hoàn cảnh) → mua đợt giảm giá trên sàn. *DN: đủ hàng, cho đổi trả.*",
+      "5. **Đánh giá sau mua:** hài lòng → mua lại, giới thiệu; không → chê, trả hàng, đổi nhãn. *DN: chăm sóc, xử lý khiếu nại.*" ] }
   );
 
   /* ───── CÂU 2 ───── */

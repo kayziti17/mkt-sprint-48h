@@ -27,13 +27,13 @@ window.App = window.App || {};
     const E = MKT.essays;
     const tb = (MKT.meta.exam && MKT.meta.exam.timeBox) || { e1: 14, e2: 14, e3: 16 };
     if (id === "e1-11") return {
-      id, key: "E1-1.1", short: "E1 · 1.1", title: "Câu 1a · Bảng 4 nhóm yếu tố (1,2đ)",
+      id, key: "E1-1.1", short: "E1 · 1.1", title: "Câu 1.1 · Hành vi NTD: 4 nhóm yếu tố + 1 ý sâu",
       color: E.E1.color, mins: tb.e1, officialAsk: [E.E1.officialAsk[0]], approach: E.E1.approach,
       skeleton: E.E1.skeleton1, rubric: E.E1.rubric.slice(0, 6), brandProfile: E.E1.brandProfile,
       models: E.E1.models.filter(m => m.part === "1.1"), presets: ["Kem chống nắng", "Chao Xian (lẩu bò tươi Triều Châu)", "Mỹ phẩm (son môi / serum)", "Nhập tự do"]
     };
     if (id === "e1-12") return {
-      id, key: "E1-1.2", short: "E1 · 1.2", title: "Câu 1b · Quy trình mua 5 bước (0,8đ)",
+      id, key: "E1-1.2", short: "E1 · 1.2", title: "Câu 1.2 · Quy trình mua hàng 5 bước của NTD",
       color: E.E1.color, mins: tb.e1, officialAsk: [E.E1.officialAsk[1]], approach: E.E1.approach,
       skeleton: E.E1.skeleton2, rubric: E.E1.rubric.slice(6), brandProfile: E.E1.brandProfile,
       models: E.E1.models.filter(m => m.part === "1.2"), presets: ["Kem chống nắng", "Chao Xian (lẩu bò tươi Triều Châu)", "Nhập tự do"]
@@ -80,8 +80,8 @@ window.App = window.App || {};
     const E = MKT.essays;
     const tb = (MKT.meta.exam && MKT.meta.exam.timeBox) || { e1: 14, e2: 14, e3: 16 };
     const cards = [
-      { id: "e1-11", color: E.E1.color, tag: "Kem chống nắng · Chao Xian", title: "Câu 1a · Bảng 4 nhóm yếu tố (1,2đ)", desc: "Mỗi nhóm: khái niệm, 1 yếu tố cụ thể, ảnh hưởng tới việc mua.", best: getBestRubricPct("E1-1.1") },
-      { id: "e1-12", color: E.E1.color, tag: "Kem chống nắng · Chao Xian", title: "Câu 1b · Quy trình mua 5 bước (0,8đ)", desc: "Mỗi bước: nội dung 1 dòng và hành động của khách.", best: getBestRubricPct("E1-1.2") },
+      { id: "e1-11", color: E.E1.color, tag: "Kem chống nắng · Chao Xian · Mỹ phẩm", title: "Câu 1.1 · 4 nhóm yếu tố + 1 ý sâu", desc: E.E1.officialAsk[0], best: getBestRubricPct("E1-1.1") },
+      { id: "e1-12", color: E.E1.color, tag: "Kem chống nắng · Chao Xian", title: "Câu 1.2 · Quy trình mua 5 bước", desc: E.E1.officialAsk[1], best: getBestRubricPct("E1-1.2") },
       { id: "e2", color: E.E2.color, tag: `~${tb.e2} phút · Ch6 STDP`, title: E.E2.title, desc: E.E2.officialAsk[0], best: getBestRubricPct("E2") },
       { id: "e3", color: E.E3.color, tag: `~${tb.e3} phút · 4P + Tính toán`, title: E.E3.title, desc: E.E3.officialAsk[0], best: getBestRubricPct("E3") },
       { id: "old", color: E.Eold.color, tag: "6 đề · Ngân hàng 2023", title: E.Eold.title, desc: E.Eold.note, best: null }

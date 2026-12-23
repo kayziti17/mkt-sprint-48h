@@ -600,3 +600,4 @@ html[data-theme="dark"] .hl-pink   { background: rgba(244, 114, 182, 0.28); }
 .home-go { margin-left:auto; font-weight:800; white-space:nowrap; }
 .pt-wrap .card > .chip { align-self:flex-start; }
 .pt-wrap .tabs { flex-wrap:wrap; border-radius:18px; }
+.compare-pane > * { flex-shrink:0; }
