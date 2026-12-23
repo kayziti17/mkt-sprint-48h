@@ -6,7 +6,7 @@
   /* ───── CÂU 1 ───── */
   E.E1.approach = [
     "**Câu 1 = 2đ**: a) bảng 4 nhóm **1,2đ** (mỗi nhóm 0,3) · b) 5 bước **0,8đ** (mỗi bước 0,16). Viết trong 14 phút.",
-    "**a)** Kẻ bảng 4 dòng × 3 cột: *Nhóm + khái niệm* | *1 yếu tố cụ thể* | *ảnh hưởng tới việc mua sản phẩm*. **Đủ cả 4 nhóm**, mỗi nhóm chỉ cần 1 yếu tố.",
+    "**a)** Kẻ bảng 4 dòng: *nhóm + khái niệm* · *kể các yếu tố* · *chọn 1* · *ảnh hưởng tới việc mua*. **Đủ cả 4 nhóm**.",
     "**b)** Kẻ bảng 5 dòng × 2 cột: *Bước + nội dung 1 dòng* | *khách làm gì cụ thể*.",
     "Đề trên lớp có thể thêm 'chọn 1 yếu tố và giải thích vì sao' → thêm 3 dòng sau bảng."
   ];
@@ -18,10 +18,10 @@
   ];
   var R1 = [
     "Bảng đủ 4 nhóm: Văn hoá, Xã hội, Cá nhân, Tâm lý",
-    "Văn hoá: khái niệm + 1 yếu tố + ảnh hưởng (0,3đ)",
-    "Xã hội: khái niệm + 1 yếu tố + ảnh hưởng (0,3đ)",
-    "Cá nhân: khái niệm + 1 yếu tố + ảnh hưởng (0,3đ)",
-    "Tâm lý: khái niệm + 1 yếu tố + ảnh hưởng (0,3đ)",
+    "Văn hoá: khái niệm + kể yếu tố + chọn 1 + ảnh hưởng (0,3đ)",
+    "Xã hội: khái niệm + kể yếu tố + chọn 1 + ảnh hưởng (0,3đ)",
+    "Cá nhân: khái niệm + kể yếu tố + chọn 1 + ảnh hưởng (0,3đ)",
+    "Tâm lý: khái niệm + kể yếu tố + chọn 1 + ảnh hưởng (0,3đ)",
     "Phân tích gắn đúng sản phẩm và đúng khách trong đề"
   ];
   var R1b = [
@@ -35,12 +35,12 @@
   E.E1.rubric = R1.concat(R1b);
   E.E1.models.unshift(
     { product: "Kem chống nắng cho sinh viên — đúng đề kỳ trước", part: "1.1", md: [
-      "| Nhóm + khái niệm | Yếu tố | Ảnh hưởng tới mua kem chống nắng |",
-      "|---|---|---|",
-      "| **Văn hoá**: giá trị, chuẩn mực được truyền lại | Giao lưu, biến đổi VH | Trào lưu skincare Hàn, Nhật → dùng kem hằng ngày |",
-      "| **Xã hội**: tác động của người xung quanh | Nhóm | Nghe bạn bè, KOL/KOC review rồi mới mua |",
-      "| **Cá nhân**: đặc điểm riêng người mua | Lối sống | Đi xe máy, ở ngoài nhiều → cần loại nhanh thấm, không nhờn |",
-      "| **Tâm lý**: diễn biến trong đầu | Nhận thức | Hiểu tác hại tia UV → mua; nghĩ 'trời râm khỏi bôi' → ít mua |" ] },
+      "| Nhóm + khái niệm | Các yếu tố | Chọn | Ảnh hưởng tới mua kem chống nắng |",
+      "|---|---|---|---|",
+      "| **Văn hoá**: giá trị, chuẩn mực được truyền lại | Nền VH; nhánh VH; giao lưu, biến đổi VH | Giao lưu VH | Trào lưu skincare Hàn, Nhật → dùng kem hằng ngày |",
+      "| **Xã hội**: tác động của người xung quanh | Giai tầng; nhóm; gia đình; vai trò, địa vị | Nhóm | Nghe bạn bè, KOL/KOC review rồi mới mua |",
+      "| **Cá nhân**: đặc điểm riêng người mua | Tuổi; nghề; kinh tế; nhân cách; lối sống | Lối sống | Đi xe máy, ở ngoài nhiều → cần loại nhanh thấm, không nhờn |",
+      "| **Tâm lý**: diễn biến trong đầu | Động cơ; nhận thức; hiểu biết; niềm tin; thái độ | Nhận thức | Hiểu tác hại tia UV → mua; nghĩ 'trời râm khỏi bôi' → ít mua |" ] },
     { product: "Kem chống nắng cho sinh viên — đúng đề kỳ trước", part: "1.2", md: [
       "| Bước | Sinh viên làm gì |",
       "|---|---|",

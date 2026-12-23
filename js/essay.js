@@ -96,6 +96,7 @@ window.App = window.App || {};
             <p class="muted">Luyện đúng quy trình: <strong>Đọc khung → Điền khung → Viết trắng bấm giờ → So sánh &amp; tự chấm rubric</strong>.</p>
           </div>
           <div class="row">
+            <a class="btn" href="#/phan-tich">📘 Phân tích đề kỳ trước</a>
             <a class="btn" href="#/calc">Phòng tính toán →</a>
             <a class="btn btn-primary" href="#/mock">⏱ Thi thử 60'</a>
           </div>

@@ -83,6 +83,9 @@ window.App = window.App || {};
           </div>
         </section>
 
+        <a class="home-banner reveal" href="#/phan-tich"><span class="home-ic" aria-hidden="true">📘</span>
+          <span><strong>Phân tích đề kỳ trước</strong><small>Đáp án, vì sao đúng sai, cách viết 3 câu tự luận</small></span><span class="home-go" aria-hidden="true">Xem →</span></a>
+
         <nav class="home-tiles reveal" aria-label="Lối tắt">
           ${[
             ["#/session", "▶️", "Học tiếp", "Tiếp tục phiên học", "#5B4BFF"],
@@ -457,6 +460,7 @@ window.App = window.App || {};
     if (route.name === "home") renderHome(main);
     else if (route.name === "ch") renderChapter(main, route.parts[0] || 1, route.parts[1]);
     else if (route.name === "cards") App.Flashcards.renderDeck(main, route.parts[0] || "due");
+    else if (route.name === "phan-tich") App.Analysis.render(main);
     else if (route.name === "quiz") App.Quiz.renderView(main, route.parts[0] || "mix");
     else if (route.name === "session") App.Session.render(main);
     else if (route.name === "errors") renderErrors(main);

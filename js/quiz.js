@@ -307,61 +307,135 @@ window.App = window.App || {};
     }, 1000);
   }
 
+  /* Bộ lọc chọn nhiều: giữ nguyên khi chuyển câu */
+  const KINDS = [
+    { id: "kho", lbl: "🔥 Câu khó", test: q => q.lvl === "kho" },
+    { id: "vd", lbl: "Vận dụng", test: q => q.lvl === "vd" },
+    { id: "exc", lbl: "NGOẠI TRỪ", test: q => isExcludeQ(q) },
+    { id: "past", lbl: "Đề 23 & Mẫu", test: q => q.lvl === "mau" || q.lvl === "de23" },
+    { id: "errors", lbl: "Sổ lỗi", test: q => App.Store.getWrongIds().includes(q.id) }
+  ];
+  let panelOpen = null;
+
+  function buildCustom(f) {
+    const groups = [
+      [...f.set].map(id => { const d = (MKT.deThat || []).find(x => x.id === id); return q => !!d && d.qids.includes(q.id); }),
+      [...f.ch].map(no => q => q.ch === no),
+      [...f.kind].map(id => KINDS.find(k => k.id === id).test)
+    ].filter(g => g.length);
+    if (!groups.length) return [];
+    const hit = q => f.combine === "and"
+      ? groups.every(g => g.some(t => t(q)))
+      : groups.some(g => g.some(t => t(q)));
+    let list = MKT.questions.filter(hit);
+    /* chỉ chọn đúng một đề thì giữ thứ tự câu của đề */
+    const oneExam = f.set.size === 1 && !f.ch.size && !f.kind.size;
+    if (!oneExam) list = UI.shuffle(list);
+    return list;
+  }
+
   function renderView(container, initialMode) {
     clearKeys(); clearMockTimer();
+    const f = { set: new Set(), ch: new Set(), kind: new Set(), combine: "union", count: 0 };
     let mode = !initialMode || initialMode === "mix" ? "sat" : initialMode;
-    let mixCount = 20;
-    let queue = [], reQueued = new Set(), idx = 0, correct = 0, totalFirst = 0;
+    /* đường dẫn cũ (#/quiz/ch:6, de:hk, kho...) trở thành ô đã chọn sẵn */
+    if (mode.startsWith("ch:")) { f.ch.add(Number(mode.slice(3))); mode = "custom"; }
+    else if (mode.startsWith("de:")) { f.set.add(mode.slice(3)); mode = "custom"; }
+    else if (KINDS.some(k => k.id === mode)) { f.kind.add(mode); mode = "custom"; }
+    if (panelOpen === null) panelOpen = window.matchMedia("(min-width: 760px)").matches;
+    /* trong tab Quiz của một chương thì thu gọn bộ lọc cho đỡ chiếm chỗ */
+    let showPanel = String(initialMode).startsWith("ch:") ? false : panelOpen;
+    let queue = [], reQueued = new Set(), idx = 0, correct = 0, totalFirst = 0, matched = 0;
 
-    function start(m, cnt) {
+    function start(m) {
       clearKeys(); clearMockTimer();
       mode = m;
-      if (cnt) mixCount = cnt;
       if (mode === "mock20") { drawHeader(); renderMock20(container.querySelector("#qz-stage"), 12); return; }
-      queue = buildPool(mode, mixCount);
+      if (mode === "custom") {
+        const all = buildCustom(f);
+        matched = all.length;
+        queue = f.count ? all.slice(0, f.count) : all;
+      } else queue = buildPool("sat");
       reQueued = new Set(); idx = 0; correct = 0; totalFirst = queue.length;
       draw();
     }
 
+    function chip(group, id, label) {
+      const on = f[group].has(id);
+      return `<button type="button" class="qf-chip" data-g="${group}" data-v="${id}" aria-pressed="${on}">${on ? "✓ " : ""}${label}</button>`;
+    }
+
+    function summary() {
+      if (mode === "sat") return "20 câu ngẫu nhiên, phân bố chương như đề kỳ trước";
+      if (mode === "mock20") return "Đề giả lập có giờ";
+      const groups = [
+        [...f.set].map(id => ((MKT.deThat || []).find(x => x.id === id) || {}).name),
+        [...f.ch].sort((a, b) => a - b).map(n => "C" + n),
+        [...f.kind].map(id => KINDS.find(k => k.id === id).lbl)
+      ].filter(g => g.length);
+      if (!groups.length) return "Chưa chọn ô nào";
+      const text = f.combine === "and" && groups.length > 1
+        ? groups.map(g => g.length > 1 ? "(" + g.join(" + ") + ")" : g[0]).join(" ∩ ")
+        : groups.flat().join(" + ");
+      return `${text} · ${queue.length && f.count ? Math.min(f.count, matched) + "/" : ""}${matched} câu`;
+    }
+
     function drawHeader() {
-      const chOpts = MKT.chapters.map(c => `<option value="ch:${c.no}" ${mode === "ch:" + c.no ? "selected" : ""}>C${c.no} · ${UI.esc(c.short)}</option>`).join("");
       const errCount = App.Store.getWrongIds().length;
       container.innerHTML = `<div class="stack">
         <div class="row-between">
           <div>
             <h2>Trắc nghiệm &amp; Phản xạ tình huống</h2>
-            <p class="soft" style="font-size:0.84rem;margin:2px 0 0">Mặc định là câu cùng độ khó và phân bố chương với đề học kỳ trước. Câu sai quay lại sau ~3 câu.</p>
+            <p class="soft" style="font-size:0.84rem;margin:2px 0 0">Câu sai quay lại sau ~3 câu.</p>
           </div>
           <div class="row">
             <button class="btn btn-sm ${mode === "sat" ? "btn-primary" : ""}" data-qm="sat">🎯 Sát đề thật (20)</button>
-            ${(MKT.deThat || []).map(d => `<button class="btn btn-sm ${mode === "de:" + d.id ? "btn-primary" : ""}" data-qm="de:${d.id}">${UI.esc(d.name)}</button>`).join("")}
-            <button class="btn btn-sm ${mode === "mix" ? "btn-primary" : ""}" data-qm="mix">Hỗn hợp (${mixCount})</button>
-            <button class="btn btn-sm ${mode === "mock20" ? "btn-primary" : ""}" data-qm="mock20">⏱ Đề giả lập 20 câu</button>
-            <button class="btn btn-sm ${mode === "kho" ? "btn-primary" : ""}" data-qm="kho">🔥 Câu khó (${MKT.questions.filter(q => q.lvl === "kho").length})</button>
-            <button class="btn btn-sm ${mode === "vd" ? "btn-primary" : ""}" data-qm="vd">Vận dụng</button>
-            <button class="btn btn-sm ${mode === "exc" ? "btn-primary" : ""}" data-qm="exc">NGOẠI TRỪ</button>
-            <button class="btn btn-sm ${mode === "past" ? "btn-primary" : ""}" data-qm="past">Đề 23 &amp; Mẫu</button>
-            <button class="btn btn-sm ${mode === "errors" ? "btn-primary" : ""}" data-qm="errors">Sổ lỗi (${errCount})</button>
-            <select class="btn btn-sm" id="qz-ch-sel" aria-label="Chọn chương"><option value="" disabled ${!mode.startsWith("ch:") ? "selected" : ""}>Theo chương...</option>${chOpts}</select>
+            <button class="btn btn-sm ${mode === "mock20" ? "btn-primary" : ""}" data-qm="mock20">⏱ Đề giả lập có giờ</button>
+            <a class="btn btn-sm" href="#/phan-tich">📘 Phân tích đề</a>
           </div>
         </div>
-        ${mode === "mix" ? `<div class="row"><span class="soft" style="font-size:0.82rem">Số câu (chia đều 10 chương):</span>
-          ${[10, 20, 40].map(n => `<button class="btn btn-sm ${mixCount === n ? "btn-primary" : ""}" data-cnt="${n}">${n} câu</button>`).join("")}
-        </div>` : ""}
+        <details class="card qf" id="qf" ${showPanel ? "open" : ""}>
+          <summary><strong>Tự chọn bộ câu</strong> <span class="soft">(bấm được nhiều ô)</span><span class="qf-sum">${UI.esc(summary())}</span></summary>
+          <div class="qf-row"><span>Đề</span><div>${(MKT.deThat || []).map(d => chip("set", d.id, UI.esc(d.name))).join("")}</div></div>
+          <div class="qf-row"><span>Chương</span><div>${MKT.chapters.map(c => chip("ch", c.no, `C${c.no} · ${UI.esc(c.short)}`)).join("")}</div></div>
+          <div class="qf-row"><span>Loại</span><div>${KINDS.map(k => chip("kind", k.id, UI.esc(k.lbl) + (k.id === "errors" ? ` (${errCount})` : ""))).join("")}</div></div>
+          <div class="qf-row"><span>Cách ghép</span><div>
+            <button type="button" class="qf-chip" data-comb="union" aria-pressed="${f.combine === "union"}">Gộp tất cả ô đã chọn</button>
+            <button type="button" class="qf-chip" data-comb="and" aria-pressed="${f.combine === "and"}">Chỉ lấy phần giao</button>
+            <small class="soft">Ví dụ Đề kỳ trước + C6: <b>gộp</b> = cả đề và mọi câu C6 · <b>giao</b> = chỉ câu C6 nằm trong đề.</small></div></div>
+          <div class="qf-row"><span>Số câu</span><div>
+            ${[0, 10, 20, 40].map(n => `<button type="button" class="qf-chip" data-cnt="${n}" aria-pressed="${f.count === n}">${n || "Tất cả"}</button>`).join("")}
+            <button type="button" class="btn btn-ghost btn-sm" id="qf-clear">Bỏ chọn hết</button></div></div>
+        </details>
         <div id="qz-stage"></div>
       </div>`;
-      container.querySelectorAll("[data-qm]").forEach(b => b.addEventListener("click", () => start(b.dataset.qm)));
-      container.querySelectorAll("[data-cnt]").forEach(b => b.addEventListener("click", () => start("mix", Number(b.dataset.cnt))));
-      container.querySelector("#qz-ch-sel").addEventListener("change", e => start(e.target.value));
+      container.querySelector("#qf").addEventListener("toggle", e => { showPanel = e.target.open; if (!String(initialMode).startsWith("ch:")) panelOpen = showPanel; });
+      container.querySelectorAll("[data-qm]").forEach(b => b.addEventListener("click", () => {
+        f.set.clear(); f.ch.clear(); f.kind.clear(); start(b.dataset.qm);
+      }));
+      container.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => {
+        const g = b.dataset.g, v = g === "ch" ? Number(b.dataset.v) : b.dataset.v;
+        if (f[g].has(v)) f[g].delete(v); else f[g].add(v);
+        start(f.set.size || f.ch.size || f.kind.size ? "custom" : "sat");
+      }));
+      container.querySelectorAll("[data-comb]").forEach(b => b.addEventListener("click", () => {
+        f.combine = b.dataset.comb; start(mode === "custom" ? "custom" : mode);
+      }));
+      container.querySelectorAll("[data-cnt]").forEach(b => b.addEventListener("click", () => {
+        f.count = Number(b.dataset.cnt); start(mode === "mock20" ? "sat" : mode);
+      }));
+      container.querySelector("#qf-clear").addEventListener("click", () => {
+        f.set.clear(); f.ch.clear(); f.kind.clear(); start("sat");
+      });
     }
 
     function draw() {
       drawHeader();
       const stage = container.querySelector("#qz-stage");
       if (!queue.length) {
-        stage.innerHTML = `<div class="card empty-state"><h3>${mode === "errors" ? "Sổ lỗi trống 🎉" : "Không có câu hỏi phù hợp"}</h3>
-          <button class="btn btn-primary" id="qz-fb">Làm 20 câu hỗn hợp</button></div>`;
-        stage.querySelector("#qz-fb").addEventListener("click", () => start("mix", 20));
+        stage.innerHTML = `<div class="card empty-state"><h3>Không có câu nào khớp</h3><p class="muted">Đổi "Cách ghép" sang Gộp, hoặc bỏ bớt ô.</p>
+          <button class="btn btn-primary" id="qz-fb">Làm 20 câu sát đề</button></div>`;
+        stage.querySelector("#qz-fb").addEventListener("click", () => { f.set.clear(); f.ch.clear(); f.kind.clear(); start("sat"); });
         return;
       }
       if (idx >= queue.length) {
@@ -389,7 +463,7 @@ window.App = window.App || {};
       });
     }
 
-    start(mode, mixCount);
+    start(mode);
   }
 
   App.Quiz = { renderQuestion, renderView, prepareOptions, isExcludeQ, buildPool, clearKeys, clearMockTimer };
