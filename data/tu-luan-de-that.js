@@ -111,20 +111,11 @@
   E.E2.practice = E.E2.practice.concat(["Bánh canh ăn liền BC Food"]);
 
   /* ───── CÂU 3 ───── */
-  E.E3.approach = [
-    "**Câu 3 = 2đ**: a) chọn **2 trong 4P** 1đ (mỗi P 0,5) · b) **tính toán** 1đ. Làm trong 16 phút.",
-    "**a)** 1 dòng định nghĩa marketing mix, rồi bảng: *P chọn* | *đề xuất cụ thể* | *giải thích gắn khách hàng*.",
-    "Chỉ cần **2 P**, không cần viết đủ 4 quyết định (trừ khi đề yêu cầu như lời dặn trên lớp).",
-    "**b)** 4 dòng: Doanh thu → Tổng chi phí → Lợi nhuận → Biên lợi nhuận. Mỗi dòng: **công thức → thay số → kết quả + đơn vị**.",
-    "Đề cho chi phí bình quân: TC = chi phí bình quân × số lượng. Đề cho chi phí cố định và biến đổi: TC = FC + chi phí biến đổi × số lượng."
-  ];
-  E.E3.skeleton = [
-    { id: "p4", label: "Định nghĩa marketing mix (1 dòng)", hint: "Tập hợp Sản phẩm, Giá, Phân phối, Xúc tiến mà DN phối hợp để tác động thị trường mục tiêu." },
-    { id: "d1", label: "P thứ nhất (0,5đ)", hint: "Đề xuất cụ thể + vì sao hợp khách trong đề." },
-    { id: "d2", label: "P thứ hai (0,5đ)", hint: "Đề xuất cụ thể + vì sao hợp khách trong đề." },
-    { id: "calc", label: "Tính toán (1đ)", hint: "Doanh thu · Tổng chi phí · Lợi nhuận · Biên LN = LN / Doanh thu × 100%." }
-  ];
-  E.E3.rubric = [
+  /* Câu 3 theo gợi ý kỳ này: mô hình 4P → 4 quyết định → chọn 2 để giải thích, gắn khách hàng → tính toán.
+     Giữ dàn cũ trong essays.js; thang chỉ-2P của đề kỳ trước dùng riêng cho thi thử đề kỳ trước. */
+  E.E3.skeleton[0].label = "Mô hình 4P + 4 quyết định (mỗi P 1 dòng)";
+  E.E3.skeleton[0].hint = "Mở đầu 1 dòng: marketing mix (4P) là tập hợp Sản phẩm, Giá, Phân phối, Xúc tiến DN phối hợp để tác động thị trường mục tiêu. " + E.E3.skeleton[0].hint;
+  E.E3.rubricHK = [
     "P thứ nhất: đề xuất cụ thể cho đúng sản phẩm",
     "P thứ nhất: giải thích gắn khách hàng mục tiêu",
     "P thứ hai: đề xuất cụ thể cho đúng sản phẩm",
@@ -134,29 +125,52 @@
     "Lợi nhuận đúng",
     "Biên lợi nhuận đúng (chia cho doanh thu)"
   ];
+  var MIX = "**Mô hình 4P (marketing mix)** = Sản phẩm, Giá, Phân phối, Xúc tiến mà doanh nghiệp phối hợp để tác động thị trường mục tiêu.";
   var thermos = E.E3.models.filter(function (m) { return !/BẢN NGẮN/.test(m.product); });
   thermos.forEach(function (m) { m.sid = "S1"; });
   E.E3.models = [
-    { sid: "S1", product: "ThermoGo — bản viết thi theo thang điểm mới", md: [
-      "**Marketing mix** = tập hợp 4P doanh nghiệp phối hợp để tác động thị trường mục tiêu.",
-      "| P chọn | Đề xuất | Giải thích |",
-      "|---|---|---|",
-      "| **Sản phẩm** | Inox 304, 500 ml, màu pastel, nắp một chạm, bảo hành 12 tháng | Khách 20–32 tuổi thích đẹp, tiện mang đi học, đi làm |",
-      "| **Xúc tiến** | Video TikTok, KOL, combo khắc tên, voucher trên sàn | Khách mua online nhiều, tin review, quan tâm môi trường |",
-      "**Doanh thu** = 289.000 × 2.000 = **578.000.000đ**",
-      "**Tổng chi phí** = 100.000.000 + 170.000 × 2.000 = **440.000.000đ**",
-      "**Lợi nhuận** = 578.000.000 − 440.000.000 = **138.000.000đ**",
-      "**Biên LN** = 138 / 578 × 100% = **23,88%**" ] },
-    { sid: "S0", product: "Máy hút bụi — đúng đề kỳ trước", md: [
-      "**Marketing mix** = tập hợp 4P doanh nghiệp phối hợp để tác động thị trường mục tiêu.",
-      "| P chọn | Đề xuất | Giải thích |",
-      "|---|---|---|",
-      "| **Phân phối** | Sàn TMĐT, website là chính; trưng bày ở điện máy; giao nhanh, đổi trả 7 ngày | Người trẻ đô thị mua online, nhưng món 4,5 triệu cần thử và giảm rủi ro |",
-      "| **Xúc tiến** | Video ngắn hút nệm, sofa; KOC nhà cửa; livestream tặng phụ kiện | Người trẻ tin mạng xã hội; hình ảnh trực quan, ưu đãi thúc mua |",
-      "**Doanh thu** = 4.500.000 × 500 = **2.250.000.000đ**",
-      "**Tổng chi phí** = 3.000.000 × 500 = **1.500.000.000đ**",
-      "**Lợi nhuận** = 2.250.000.000 − 1.500.000.000 = **750.000.000đ**",
-      "**Biên LN** = 750 / 2.250 × 100% = **33,33%**" ] }
+    { sid: "S1", product: "ThermoGo — BẢN NGẮN (viết ~13 phút)", md: [
+      MIX,
+      "**4 quyết định:**",
+      "| 4P | Quyết định |",
+      "|---|---|",
+      "| **Sản phẩm** | Inox 304, 500 ml, 6 màu pastel, nắp một chạm, bảo hành 12 tháng |",
+      "| **Giá** | 289.000đ, giá lẻ, thâm nhập thị trường |",
+      "| **Phân phối** | Sàn TMĐT, website; cửa hàng tiện ích chọn lọc |",
+      "| **Xúc tiến** | Chiến lược kéo: TikTok, KOL, combo, PR 'giảm nhựa' |",
+      "**Chọn 2: Sản phẩm và Xúc tiến**, vì đề cho nhiều dữ kiện về thông số và thói quen khách.",
+      "**1) Sản phẩm:** giữ 6 màu pastel, nắp một chạm, 500 ml gọn balo, giữ nóng 12h, lạnh 24h.",
+      "• **Vì sao:** khách 20–32 tuổi đi học, đi làm, thích đẹp và tiện; bảo hành 12 tháng giúp yên tâm mua online.",
+      "• **Kết quả:** dễ được chọn khi so với bình khác.",
+      "**2) Xúc tiến:** kéo theo **AIDA**: video ngắn (A) → thử giữ lạnh 24h (I) → combo khắc tên (D) → voucher trên sàn (A).",
+      "• **Vì sao:** khách mua online nhiều, tin bạn bè và KOL, quan tâm môi trường.",
+      "• **Kết quả:** nhiều người biết và mua thử ở giai đoạn giới thiệu.",
+      "**Tính toán:**",
+      "• Doanh thu = 289.000 × 2.000 = **578.000.000đ**",
+      "• Tổng chi phí = 100.000.000 + 170.000 × 2.000 = **440.000.000đ**",
+      "• Lợi nhuận = 578.000.000 − 440.000.000 = **138.000.000đ**",
+      "• Biên LN = 138 / 578 × 100% = **23,88%** → kinh doanh có lãi." ] },
+    { sid: "S0", product: "Máy hút bụi — đề kỳ trước, viết đủ 4P", md: [
+      MIX,
+      "**4 quyết định:**",
+      "| 4P | Quyết định |",
+      "|---|---|",
+      "| **Sản phẩm** | Không dây, gọn nhẹ cho căn hộ, hút khoẻ, bảo hành 12 tháng |",
+      "| **Giá** | 4.500.000đ, theo giá trị cảm nhận, có trả góp |",
+      "| **Phân phối** | Online là chính, trưng bày tại điện máy và điểm thử |",
+      "| **Xúc tiến** | Video ngắn, KOC nhà cửa, livestream, tặng phụ kiện |",
+      "**Chọn 2: Phân phối và Xúc tiến**, vì gắn trực tiếp với thói quen của khách đô thị trẻ.",
+      "**1) Phân phối:** sàn, website; trưng bày ở điện máy; giao trong ngày, đổi trả 7 ngày.",
+      "• **Vì sao:** khách quen mua online nhưng món 4,5 triệu cần được thử.",
+      "• **Kết quả:** giảm rủi ro khi mua lần đầu.",
+      "**2) Xúc tiến:** video hút nệm, sofa; KOC; livestream kèm mã giảm.",
+      "• **Vì sao:** người trẻ tin mạng xã hội và người dùng thật.",
+      "• **Kết quả:** biết nhanh, mua sớm.",
+      "**Tính toán:**",
+      "• Doanh thu = 4.500.000 × 500 = **2.250.000.000đ**",
+      "• Tổng chi phí = 3.000.000 × 500 = **1.500.000.000đ**",
+      "• Lợi nhuận = 2.250.000.000 − 1.500.000.000 = **750.000.000đ**",
+      "• Biên LN = 750 / 2.250 × 100% = **33,33%** → 100đ doanh thu lãi khoảng 33đ." ] }
   ].concat(thermos);
   E.E3.scenarios.splice(1, 0, { id: "S0", name: "Máy hút bụi (đề kỳ trước)",
     brief: "Máy hút bụi cho thị trường đô thị trẻ. Giá bán dự kiến 4.500.000đ/sản phẩm; chi phí bình quân 3.000.000đ/sản phẩm. Chọn 2 trong 4P, đề xuất và giải thích.",
