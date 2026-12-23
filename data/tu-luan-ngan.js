@@ -15,12 +15,12 @@
   E.E1.models.unshift(
     { product: "Chao Xian — BẢN NGẮN (viết ~6 phút)", part: "1.1", md: [
       "**Các yếu tố ảnh hưởng hành vi mua (lẩu bò Chao Xian):**",
-      "| Nhóm | Yếu tố → biểu hiện |",
-      "|---|---|",
-      "| **Văn hoá** | văn hoá ăn lẩu sum họp; giao lưu ẩm thực Triều Châu |",
-      "| **Xã hội** | nhóm tham khảo (bạn rủ, review); gia đình |",
-      "| **Cá nhân** | nghề nghiệp, thu nhập (chi 400k+/người); lối sống ăn ngoài |",
-      "| **Tâm lý** | động cơ tụ họp; niềm tin 'bò tươi = ngon' |",
+      "| Nhóm + khái niệm | Yếu tố | Ảnh hưởng tới việc đi ăn |",
+      "|---|---|---|",
+      "| **Văn hoá**: giá trị, thói quen truyền lại | Nền văn hoá | Người Việt thích ăn lẩu sum họp |",
+      "| **Xã hội**: người xung quanh | Nhóm tham khảo | Bạn rủ, đọc review rồi mới đi |",
+      "| **Cá nhân**: đặc điểm riêng | Hoàn cảnh kinh tế | Chi khoảng 400k+/người nên đi dịp đặc biệt |",
+      "| **Tâm lý**: diễn biến trong đầu | Niềm tin | Tin 'bò tươi trong ngày' là ngon |",
       "**Chọn: Nhóm tham khảo (Xã hội).**",
       "• **Vì sao:** ăn lẩu là ăn **nhóm**; dịch vụ **không thử trước được** → khách tin người quen hơn quảng cáo.",
       "• **Biểu hiện:** bạn đăng story khen → cả nhóm đặt bàn; bạn chê → đổi quán.",

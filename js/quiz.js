@@ -62,8 +62,24 @@ window.App = window.App || {};
     return UI.shuffle(chosen).slice(0, totalCount);
   }
 
+  /* Phân bố chương đúng như đề học kỳ trước */
+  const BLUEPRINT = { 1: 2, 2: 2, 3: 2, 4: 2, 5: 1, 6: 4, 7: 2, 8: 3, 9: 1, 10: 1 };
+  function buildBlueprint() {
+    const out = [];
+    Object.keys(BLUEPRINT).forEach(ch => {
+      const pool = UI.shuffle(MKT.questions.filter(q => q.lvl === "sat" && q.ch === Number(ch)));
+      out.push(...pool.slice(0, BLUEPRINT[ch]));
+    });
+    return UI.shuffle(out);
+  }
+
   function buildPool(mode, count) {
     const all = MKT.questions.slice();
+    if (mode === "sat") return buildBlueprint();
+    if (mode.startsWith("de:")) {
+      const set = (MKT.deThat || []).find(d => d.id === mode.slice(3));
+      return set ? set.qids.map(id => all.find(q => q.id === id)) : [];
+    }
     if (mode.startsWith("ch:")) return UI.shuffle(all.filter(q => q.ch === Number(mode.slice(3))));
     if (mode === "kho") return UI.shuffle(all.filter(q => q.lvl === "kho"));
     if (mode === "vd") return UI.shuffle(all.filter(q => q.lvl === "vd"));
@@ -75,7 +91,7 @@ window.App = window.App || {};
       return all.filter(q => wrongIds.includes(q.id))
         .sort((a, b) => ((wb[b.id] && wb[b.id].confWrongCount) || 0) - ((wb[a.id] && wb[a.id].confWrongCount) || 0));
     }
-    if (mode === "mock20") return buildStratified(20, true);
+    if (mode === "mock20") return buildBlueprint();
     return buildStratified(count || 20, false);
   }
 
@@ -224,7 +240,7 @@ window.App = window.App || {};
           </div>
         </div>
         <div class="card">
-          <h3 style="margin-bottom:8px">Phân bố đúng/sai theo 10 chương (2 câu/chương)</h3>
+          <h3 style="margin-bottom:8px">Phân bố đúng/sai theo 10 chương</h3>
           <div class="mk-table-wrap"><table class="mk-table"><thead><tr><th>Chương</th><th>Kết quả</th></tr></thead><tbody>${chRows}</tbody></table></div>
         </div>
         ${wrongs.length ? `<div class="card stack"><h3>Câu sai cần xem lại (${wrongs.length})</h3>
@@ -244,7 +260,7 @@ window.App = window.App || {};
       stage.innerHTML = `<div class="stack">
         <div class="card row-between" style="position:sticky;top:72px;z-index:20;padding:12px 16px">
           <div class="row">
-            <span class="chip chip-primary">Đề giả lập · đúng 2 câu/chương</span>
+            <span class="chip chip-primary">Đề giả lập · theo đề kỳ trước</span>
             <strong>${answeredCount}/20 đã chọn</strong>
           </div>
           <div class="row">
@@ -293,7 +309,7 @@ window.App = window.App || {};
 
   function renderView(container, initialMode) {
     clearKeys(); clearMockTimer();
-    let mode = initialMode || "mix";
+    let mode = !initialMode || initialMode === "mix" ? "sat" : initialMode;
     let mixCount = 20;
     let queue = [], reQueued = new Set(), idx = 0, correct = 0, totalFirst = 0;
 
@@ -314,9 +330,11 @@ window.App = window.App || {};
         <div class="row-between">
           <div>
             <h2>Trắc nghiệm &amp; Phản xạ tình huống</h2>
-            <p class="soft" style="font-size:0.84rem;margin:2px 0 0">Hỗn hợp phân tầng đều theo 10 chương. Câu sai quay lại sau ~3 câu.</p>
+            <p class="soft" style="font-size:0.84rem;margin:2px 0 0">Mặc định là câu cùng độ khó và phân bố chương với đề học kỳ trước. Câu sai quay lại sau ~3 câu.</p>
           </div>
           <div class="row">
+            <button class="btn btn-sm ${mode === "sat" ? "btn-primary" : ""}" data-qm="sat">🎯 Sát đề thật (20)</button>
+            ${(MKT.deThat || []).map(d => `<button class="btn btn-sm ${mode === "de:" + d.id ? "btn-primary" : ""}" data-qm="de:${d.id}">${UI.esc(d.name)}</button>`).join("")}
             <button class="btn btn-sm ${mode === "mix" ? "btn-primary" : ""}" data-qm="mix">Hỗn hợp (${mixCount})</button>
             <button class="btn btn-sm ${mode === "mock20" ? "btn-primary" : ""}" data-qm="mock20">⏱ Đề giả lập 20 câu</button>
             <button class="btn btn-sm ${mode === "kho" ? "btn-primary" : ""}" data-qm="kho">🔥 Câu khó (${MKT.questions.filter(q => q.lvl === "kho").length})</button>

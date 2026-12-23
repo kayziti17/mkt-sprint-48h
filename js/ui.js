@@ -91,6 +91,8 @@ window.App = window.App || {};
   function srcBadge(src) {
     if (src === "ngoai") return `<span class="chip chip-warn">ngoài slide</span>`;
     if (src === "de2023?") return `<span class="chip chip-danger">chưa chắc đáp án</span>`;
+    if (src === "dehk") return `<span class="chip chip-danger">đề kỳ trước</span>`;
+    if (src === "satde") return `<span class="chip chip-primary">sát đề</span>`;
     if (src === "mau2026") return `<span class="chip chip-primary">mẫu 2026</span>`;
     if (src === "de2023") return `<span class="chip">đề 2023</span>`;
     if (src === "ban-be") return `<span class="chip chip-primary">bổ sung</span>`;

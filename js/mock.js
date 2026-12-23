@@ -26,10 +26,10 @@ window.App = window.App || {};
       </div>
       <div class="essay-grid">
         <div class="card card-interactive essay-card" style="--ch:var(--primary)">
-          <span class="chip chip-primary">12 phút · 20 câu</span>
-          <h3>Đề 2026 (Trắc nghiệm)</h3>
-          <p class="soft" style="flex:1">Rút đúng <strong>2 câu/chương</strong> trên cả 10 chương, ưu tiên trộn <code>mau</code> + <code>vd</code> + <code>de23</code>.</p>
-          <button class="btn btn-primary" data-mk="d2026">Bắt đầu Đề 2026 →</button>
+          <span class="chip chip-primary">12 phút · 20 câu · độ khó như đề thật</span>
+          <h3>Trắc nghiệm theo đề kỳ trước</h3>
+          <p class="soft" style="flex:1">1 đề thật và 3 đề luyện cùng dạng.</p>
+          <div class="row">${(MKT.deThat || []).map(d => `<button class="btn btn-sm ${d.id === "hk" ? "btn-primary" : ""}" data-mk="de:${d.id}">${UI.esc(d.name)}</button>`).join("")}</div>
         </div>
         <div class="card card-interactive essay-card" style="--ch:#6366F1">
           <span class="chip">30 câu · lvl=de23</span>
@@ -41,7 +41,8 @@ window.App = window.App || {};
           <span class="chip chip-lime">⏱ ĐÚNG NHƯ ĐỀ THẬT · 60 PHÚT</span>
           <h3>Thi thử Toàn phần (20 TN + E1 · E2 · E3)</h3>
           <p class="soft">Time-box từng phần: <strong>TN 12' · TL1 14' · TL2 14' · TL3 16' · Soát 4'</strong> (cảnh báo khi quá giờ, không tự khoá). Nộp xong tự chấm rubric 3 tự luận &amp; tính tổng điểm /10.</p>
-          <div><button class="btn btn-cta" data-mk="full60">▶ Bắt đầu Thi thử 60 phút</button></div>
+          <div class="row"><button class="btn btn-cta" data-mk="full60">▶ Đề trên lớp (Chao Xian · bể bơi · bình)</button>
+          <button class="btn" data-mk="full60hk">▶ Đề kỳ trước (kem · bánh canh · máy hút bụi)</button></div>
         </div>
       </div>
 
@@ -59,9 +60,10 @@ window.App = window.App || {};
     </div>`;
 
     container.querySelectorAll("[data-mk]").forEach(b => b.addEventListener("click", () => {
-      if (b.dataset.mk === "d2026") runMcqMock(container, "d2026", "Đề 2026 (20 câu)", App.Quiz.buildPool("mock20", 20), 12);
+      const set = (MKT.deThat || []).find(d => "de:" + d.id === b.dataset.mk);
+      if (set) runMcqMock(container, set.id, set.name, App.Quiz.buildPool("de:" + set.id), 12);
       else if (b.dataset.mk === "d2023") runMcqMock(container, "d2023", "Đề 2023 (30 câu)", UI.shuffle(MKT.questions.filter(q => q.lvl === "de23")).slice(0, 30), 20);
-      else runFull60(container);
+      else runFull60(container, b.dataset.mk === "full60hk");
     }));
   }
 
@@ -139,10 +141,18 @@ window.App = window.App || {};
     }, 1000);
   }
 
-  function runFull60(container) {
+  function runFull60(container, past) {
     clearClock();
-    const qs = App.Quiz.buildPool("mock20", 20).map(q => ({ q, opts: App.Quiz.prepareOptions(q), picked: null }));
-    const sc3 = UI.shuffle(MKT.essays.E3.scenarios)[0];
+    const qs = App.Quiz.buildPool(past ? "de:hk" : "sat", 20).map(q => ({ q, opts: App.Quiz.prepareOptions(q), picked: null }));
+    const sc3 = MKT.essays.E3.scenarios.find(s => s.id === (past ? "S0" : "S1"));
+    const pick = (list, re) => [].concat(...list.filter(x => re.test(x.product)).slice(0, 2).map(x => x.md.concat("")));
+    const m1 = pick(MKT.essays.E1.models, past ? /đề kỳ trước/ : /^Chao Xian — BẢN NGẮN/);
+    const m2 = (MKT.essays.E2.models.find(x => (past ? /BC Food/ : /Sóng Xanh/).test(x.product)) || MKT.essays.E2.models[0]).md;
+    const m3 = (MKT.essays.E3.models.find(x => x.sid === sc3.id) || MKT.essays.E3.models[0]).md;
+    const t1 = past ? "Kem chống nắng cho sinh viên" : "Chao Xian — lẩu bò tươi Triều Châu";
+    const t2 = past ? "Bánh canh ăn liền BC Food (STDP)" : "Dịch vụ cung cấp bể bơi";
+    const ask1 = past ? "a) Bảng 4 nhóm yếu tố: khái niệm, 1 yếu tố, ảnh hưởng đến mua kem chống nắng (1,2đ). b) 5 bước quyết định mua (0,8đ)." : MKT.essays.E1.officialAsk.join(" ");
+    const ask2 = past ? "a) S và T: xác định phân khúc chính và giải thích (1đ). b) D và P: 1 POD và 1 câu định vị (1đ)." : MKT.essays.E2.officialAsk.join(" ");
     const parts = [
       { id: "mcq", lbl: "TN (12')", mins: 12 },
       { id: "e1", lbl: "TL1 (14')", mins: 14 },
@@ -170,9 +180,9 @@ window.App = window.App || {};
           <p class="muted">Trắc nghiệm đạt: <strong>${mcqOk}/20 (${(mcqOk * 0.2).toFixed(1)}/4,0đ)</strong>. Tick các ý đã đạt cho 3 câu tự luận (mặc định 2đ/câu):</p>
         </div>
         ${[
-          { k: "e1", title: "Câu 1 · Chao Xian (E1)", rb: r1, model: MKT.essays.E1.models[0].md, mine: texts.e1 },
-          { k: "e2", title: "Câu 2 · Bể bơi STDP (E2)", rb: r2, model: MKT.essays.E2.models[0].md, mine: texts.e2 },
-          { k: "e3", title: `Câu 3 · ${sc3.name} (E3)`, rb: r3, model: MKT.essays.E3.models[0].md, mine: texts.e3 }
+          { k: "e1", title: "Câu 1 · " + t1, rb: r1, model: m1, mine: texts.e1 },
+          { k: "e2", title: "Câu 2 · " + t2, rb: r2, model: m2, mine: texts.e2 },
+          { k: "e3", title: `Câu 3 · ${sc3.name} (E3)`, rb: r3, model: m3, mine: texts.e3 }
         ].map(es => `<div class="card stack">
           <h3>${UI.esc(es.title)}</h3>
           <div class="compare-grid">
@@ -239,9 +249,9 @@ window.App = window.App || {};
         b.querySelectorAll("[data-qi]").forEach(btn => btn.addEventListener("click", () => { qs[Number(btn.dataset.qi)].picked = Number(btn.dataset.oi); draw(); }));
       } else {
         const meta = cur === "e1"
-          ? { title: "Câu 1 · Chao Xian — lẩu bò tươi Triều Châu", ask: MKT.essays.E1.officialAsk.join(" ") }
+          ? { title: "Câu 1 · " + t1, ask: ask1 }
           : cur === "e2"
-            ? { title: "Câu 2 · Dịch vụ cung cấp bể bơi", ask: MKT.essays.E2.officialAsk.join(" ") }
+            ? { title: "Câu 2 · " + t2, ask: ask2 }
             : { title: `Câu 3 · ${sc3.name}`, ask: sc3.brief + " " + sc3.calc };
         b.innerHTML = `<div class="card stack">
           <h3>${UI.esc(meta.title)}</h3><p class="muted">${UI.esc(meta.ask)}</p>

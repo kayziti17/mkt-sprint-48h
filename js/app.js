@@ -68,65 +68,51 @@ window.App = window.App || {};
     const dueCount = App.SRS.getDueCount();
     const errCount = App.Store.getWrongIds().length;
     const readiness = App.Store.getReadiness();
-    const dayKey = App.Schedule.getActiveDayKey();
-    const dayData = App.Schedule.DAYS[dayKey];
-    const ticks = st.scheduleTicks[dayKey] || {};
 
     main.innerHTML = `
       <div class="stack-lg view-enter">
-        <section class="hero reveal">
+        <section class="home-hero reveal">
           <div>
             <span class="chip chip-lime">🎯 Mục tiêu ≥ 9/10 · Thi 60' (4 + 6đ)</span>
             <h1 class="hero-title">MKT Sprint 48h</h1>
-            <p class="hero-sub">Học ít nhưng nhớ sâu bằng <strong>nhớ lại chủ động</strong>, thẻ Leitner nén và Thành phố Marketing 10 quận. Một nút duy nhất để bắt đầu ngay:</p>
-            <div class="row" style="margin-top:16px">
-              <a class="btn btn-cta" href="#/session" data-magnetic>${UI.icon("play")} Học tiếp</a>
-              <a class="btn" href="#/essay">Tự luận (6đ)</a>
-              <a class="btn" href="#/cases">4 Case cô cho</a>
-              <a class="btn" href="#/tutor">💬 Hỏi đáp bot</a>
-              <a class="btn" href="#/calc">Tính toán</a>
-              <a class="btn" href="#/mock">Thi thử 60'</a>
-              <a class="btn" href="#/sheet">In A4</a>
-            </div>
+            <p class="hero-sub">Chọn một ô bên dưới, hoặc bấm thẳng vào một quận trong thành phố.</p>
           </div>
-          <div class="stack" style="gap:10px">
-            <div class="soft" style="font-size:0.8rem;font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:0.05em">Đếm ngược tới giờ thi (24/12)</div>
+          <div class="home-cd">
+            <div class="home-cd-lbl">Còn lại tới giờ thi</div>
             <div class="hero-countdown" id="cd-wrap"></div>
-            <div class="soft" style="font-size:0.78rem;text-align:center">Ngành hàng câu 1: <strong>Chao Xian</strong> (lẩu bò tươi Triều Châu)</div>
           </div>
         </section>
 
-        <section class="stats-grid reveal">
-          <div class="stat-card card-interactive"><span class="stat-val" style="color:var(--primary)">${st.stats.streak || 0} 🔥</span><span class="stat-lbl">Chuỗi ngày học</span></div>
-          <div class="stat-card card-interactive"><span class="stat-val">${st.stats.xp || 0}</span><span class="stat-lbl">Điểm XP</span></div>
-          <div class="stat-card card-interactive"><span class="stat-val" style="color:var(--warn-text)">${dueCount}</span><span class="stat-lbl">Thẻ đến hạn</span></div>
-          <div class="stat-card card-interactive"><span class="stat-val" style="color:var(--danger-text)">${errCount}</span><span class="stat-lbl">Câu sai cần ôn</span></div>
-          <div class="stat-card card-interactive"><span class="stat-val" style="color:var(--success-text)">${readiness}%</span><span class="stat-lbl">Sẵn sàng thi</span></div>
-        </section>
+        <nav class="home-tiles reveal" aria-label="Lối tắt">
+          ${[
+            ["#/session", "▶️", "Học tiếp", "Tiếp tục phiên học", "#5B4BFF"],
+            ["#/quiz/sat", "🎯", "Đề sát thật", "Câu như đề kỳ trước", "#F43F5E"],
+            ["#/essay", "✍️", "Tự luận 6đ", "Dàn ý theo thang điểm", "#EC4899"],
+            ["#/mock", "⏱️", "Thi thử", "Đủ 60 phút", "#F59E0B"],
+            ["#/tutor", "💬", "Hỏi giảng viên", "Giảng từng ý", "#0EA5E9"],
+            ["#/calc", "🧮", "Tính toán", "Lãi, biên, Edp", "#12B886"]
+          ].map(t => `<a class="home-tile" style="--t:${t[4]}" href="${t[0]}"><span class="home-ic" aria-hidden="true">${t[1]}</span><strong>${t[2]}</strong><small>${t[3]}</small></a>`).join("")}
+        </nav>
 
         <section class="stack reveal">
           <div class="row-between">
             <div>
-              <h2>Thành phố Marketing · 10 quận</h2>
-              <p class="soft" style="font-size:0.86rem;margin:2px 0 0">Rê chuột hoặc chạm vào quận để xem % vững và vào học chương đó.</p>
+              <h2>Thành phố Marketing</h2>
+              <p class="soft" style="font-size:0.86rem;margin:2px 0 0">Mỗi công trình là một chương. Bấm vào để học, vững rồi sẽ được cắm cờ.</p>
             </div>
             <button class="btn btn-sm" id="city-theme-btn">${UI.icon(st.settings.theme === "dark" ? "sun" : "moon")} ${st.settings.theme === "dark" ? "Ban ngày" : "Ban đêm"}</button>
           </div>
           <div id="city-mount"></div>
         </section>
 
-        <section class="card reveal">
-          <div class="row-between" style="margin-bottom:12px">
-            <div>
-              <h2>Hôm nay · ${UI.esc(dayData.label)}</h2>
-              <p class="soft" style="font-size:0.84rem;margin:2px 0 0">Quỹ giờ: <strong>${UI.esc(dayData.budget)}</strong> — xong khối nào tick khối đó.</p>
-            </div>
-            <div class="row">
-              ${["2026-12-22", "2026-12-23"].map(dk => `<button class="btn btn-sm ${dk === dayKey ? "btn-primary" : ""}" data-day="${dk}">${dk.slice(8)}/12</button>`).join("")}
-            </div>
-          </div>
-          <div class="stack" id="sched-list" style="gap:8px"></div>
+        <section class="home-stats reveal">
+          <span><b>${st.stats.streak || 0} 🔥</b> ngày liên tiếp</span>
+          <span><b>${st.stats.xp || 0}</b> XP</span>
+          <span><b>${dueCount}</b> thẻ đến hạn</span>
+          <span><b>${errCount}</b> câu sai</span>
+          <span><b>${readiness}%</b> sẵn sàng</span>
         </section>
+        <div class="row" style="justify-content:center"><a class="btn btn-sm" href="#/cases">4 Case cô cho</a><a class="btn btn-sm" href="#/sheet">In A4</a></div>
       </div>`;
 
     App.City.render(main.querySelector("#city-mount"));
@@ -135,36 +121,6 @@ window.App = window.App || {};
     main.querySelector("#city-theme-btn").addEventListener("click", () => {
       toggleTheme();
       renderHome(main);
-    });
-
-    function drawSched(dk) {
-      const data = App.Schedule.DAYS[dk];
-      const tks = App.Store.get().scheduleTicks[dk] || {};
-      const list = main.querySelector("#sched-list");
-      list.innerHTML = data.items.map(it => {
-        const done = !!tks[it.id];
-        return `<label class="sched-item ${done ? "is-done" : ""}">
-          <input type="checkbox" class="sched-check" data-sid="${it.id}" data-dk="${dk}" ${done ? "checked" : ""}/>
-          <span class="sched-time">${UI.esc(it.time)}</span>
-          <span class="sched-txt">${UI.esc(it.text)} <span class="chip" style="margin-left:4px">${UI.esc(it.tag)}</span></span>
-          ${it.route ? `<a class="btn btn-sm sched-go" href="${it.route}">Mở →</a>` : `<span></span>`}
-        </label>`;
-      }).join("");
-      list.querySelectorAll(".sched-check").forEach(cb => {
-        cb.addEventListener("change", () => {
-          App.Schedule.toggle(cb.dataset.dk, cb.dataset.sid, cb.checked);
-          cb.closest(".sched-item").classList.toggle("is-done", cb.checked);
-        });
-      });
-    }
-
-    drawSched(dayKey);
-    main.querySelectorAll("[data-day]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        main.querySelectorAll("[data-day]").forEach(x => x.classList.remove("btn-primary"));
-        btn.classList.add("btn-primary");
-        drawSched(btn.dataset.day);
-      });
     });
 
     UI.observeReveals(main);

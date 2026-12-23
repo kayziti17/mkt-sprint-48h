@@ -516,3 +516,58 @@ html[data-theme="dark"] .hl-pink   { background: rgba(244, 114, 182, 0.28); }
 .gv-more-details > summary::after { content: "▾"; color: var(--ink-soft); transition: transform 160ms ease; }
 .gv-more-details[open] > summary::after { transform: rotate(180deg); }
 
+
+/* ── Trang chủ gọn ── */
+.home-hero { display:grid; gap:14px; padding:20px 22px; border-radius:var(--r-xl); color:var(--ink);
+  background:linear-gradient(120deg, color-mix(in srgb,var(--primary) 14%,var(--surface)), color-mix(in srgb,#EC4899 9%,var(--surface)));
+  border:1px solid var(--border); box-shadow:var(--shadow-md); align-items:center; }
+@media (min-width:820px){ .home-hero{ grid-template-columns:1.5fr 1fr; } }
+.home-cd-lbl { font-size:.74rem; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); margin-bottom:6px; }
+.home-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+@media (min-width:640px){ .home-tiles{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (min-width:1000px){ .home-tiles{ grid-template-columns:repeat(6,minmax(0,1fr)); } }
+.home-tile { display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:14px; border-radius:var(--r-md); text-decoration:none; color:var(--ink);
+  background:var(--surface); border:1px solid var(--border); border-bottom:5px solid var(--t); box-shadow:var(--shadow-sm);
+  transition:transform .18s var(--spring), box-shadow .18s; }
+.home-tile:hover, .home-tile:focus-visible { transform:translateY(-4px); box-shadow:0 12px 22px color-mix(in srgb,var(--t) 30%,transparent); }
+.home-tile:active { transform:translateY(1px); border-bottom-width:2px; }
+.home-ic { font-size:1.5rem; width:44px; height:44px; display:grid; place-items:center; border-radius:13px; background:color-mix(in srgb,var(--t) 16%,transparent); margin-bottom:6px; }
+.home-tile small { color:var(--ink-muted); font-size:.76rem; }
+.home-stats { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.home-stats span { padding:7px 14px; border-radius:var(--r-pill); background:var(--surface); border:1px solid var(--border); font-size:.82rem; color:var(--ink-muted); }
+.home-stats b { color:var(--ink); }
+
+/* ── Thành phố 3D ── */
+.city3d { --road:#8D97A8; --walk:#E7E3D8; --grass:#A7D98B; --grass2:#93CC7C; --soil:#C9A57E; --soil2:#A9845F;
+  --leaf:#3F9E5A; --leaf2:#6CC47A; --water:#5EC8F2; --smoke:#F1F5F9; --win:#8CC8F5; background:var(--road); box-shadow:var(--shadow-md); }
+[data-theme="dark"] .city3d { --road:#1B2038; --walk:#3A4066; --grass:#2E5A4A; --grass2:#264B40; --soil:#4A3B52; --soil2:#372B40;
+  --leaf:#1F6B4A; --leaf2:#2F8C60; --water:#1D5C8C; --smoke:#6B7299; --win:#FFD166; background:var(--road); }
+.city-scroll { overflow-x:auto; }
+.city3d .lane { stroke:#fff; stroke-opacity:.6; stroke-width:2; stroke-dasharray:9 11; }
+[data-theme="dark"] .city3d .lane { stroke-opacity:.25; }
+.city3d .district-g, .city3d .district-g:hover, .city3d .district-g:focus-visible { transform:none; filter:none; outline:none; }
+.city3d .lift { transition:transform .25s var(--spring), filter .25s; }
+.city3d .district-g.is-hover .lift, .city3d .district-g:hover .lift, .city3d .district-g:focus-visible .lift { transform:translateY(-10px); filter:drop-shadow(0 12px 8px rgba(10,20,40,.3)); }
+.city3d .district-g:hover .plot-edge, .city3d .district-g:focus-visible .plot-edge { fill:var(--dcol); }
+.city3d .district-g:hover .win { fill:#FFE875; }
+.city3d .city-label { cursor:pointer; }
+.city3d .city-label text { pointer-events:none; }
+.city-hint { display:none; }
+@media (max-width:760px){
+  .city3d .city-svg { min-width:760px; }
+  .city-hint { display:block; text-align:center; font-size:.76rem; padding:6px; background:var(--surface); color:var(--ink-muted); }
+}
+@media (min-width:761px){ .city3d .city-mobile-bar { display:none; } }
+.city3d .smoke { opacity:0; transform-box:fill-box; transform-origin:center; animation:smoke 3.3s ease-out infinite; }
+.city3d .spin { animation:spin 3s linear infinite; }
+.city3d .bob { animation:bob 3.6s ease-in-out infinite; }
+.city3d .blink { animation:blink 1.4s steps(2) infinite; }
+.city3d .beam { opacity:.18; animation:beam 2.4s ease-in-out infinite alternate; }
+.city3d .cloud { animation:drift 40s ease-in-out infinite alternate; pointer-events:none; }
+@keyframes smoke { 0%{opacity:.9; transform:translate(0,0) scale(.6)} 100%{opacity:0; transform:translate(16px,-46px) scale(1.8)} }
+@keyframes spin { to { transform:rotate(360deg) } }
+@keyframes bob { 50% { transform:translateY(-4px) } }
+@keyframes blink { 50% { opacity:.2 } }
+@keyframes beam { to { opacity:.45 } }
+@keyframes drift { from { transform:translateX(-60px) } to { transform:translateX(90px) } }
+@media (prefers-reduced-motion:reduce){ .city3d *{ animation:none !important; } }
